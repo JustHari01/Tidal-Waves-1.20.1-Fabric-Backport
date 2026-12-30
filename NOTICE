@@ -1,0 +1,2 @@
+Tidal by Superkat32. MIT license. Original source at https://github.com/Superkat32/Tidal/tree/d6434aa19ad4ddf31dbc0eec2f7f898ec305d785
+Modified 2026-12-30 by JustHari01 for Minecraft 1.20.1. Adapted rendering, world changes, texture metadata and particle serialization. MidnightLib is an external dependency.

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "tidal",
+  "version": "${version}",
+  "name": "Tidal Waves (UNOFFICIAL)",
+  "description": "Adds ambient tidal waves to beaches and oceans!",
+  "authors": [
+    "Superkat32"
+  ],
+  "contact": {
+    "sources": "https://github.com/JustHari01/Tidal-Waves-1.20.1-Fabric-Backport",
+    "homepage": "https://modrinth.com/mod/tidal-waves"
+  },
+  "license": "MIT",
+  "icon": "assets/tidal/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "net.superkat.tidal.Tidal"
+    ],
+    "client": [
+      "net.superkat.tidal.TidalClient"
+    ],
+    "modmenu": [
+      "net.superkat.tidal.config.ModMenuInt"
+    ]
+  },
+  "mixins": [
+    "tidal.mixins.json"
+  ],
+  "accessWidener": "tidal.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "midnightlib": ">=1.9.3"
+  },
+  "suggests": {
+    "modmenu": "7.x"
+  },
+  "contributors": [
+    "JustHari01"
+  ]
+}

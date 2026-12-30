@@ -1,0 +1,25 @@
+plugins { id 'fabric-loom' version '1.13.6' }
+group='net.superkat.tidal'
+version='0.0.2+1.20.1-unofficial.1'
+repositories {
+    mavenCentral()
+    maven {url='https://maven.terraformersmc.com/releases'}
+    maven {url='https://api.modrinth.com/maven';content {includeGroup 'maven.modrinth'}}
+}
+loom { accessWidenerPath=file('src/main/resources/tidal.accesswidener') }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+    modImplementation('maven.modrinth:midnightlib:1.9.3+1.20.1-fabric'){transitive=false}
+    modCompileOnly('com.terraformersmc:modmenu:7.2.2'){transitive=false}
+}
+tasks.withType(JavaCompile).configureEach { options.release=17 }
+jar { from 'LICENSE','NOTICE' }
+processResources {filesMatching('fabric.mod.json'){expand(version:project.version)}}
+tasks.register('particleCheck',JavaExec){
+    dependsOn testClasses
+    classpath=sourceSets.test.runtimeClasspath
+    mainClass='ParticleCheck'
+}
